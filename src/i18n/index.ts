@@ -1,0 +1,68 @@
+import { useAppStore } from '../store/useAppStore';
+import type { LText } from '../types';
+
+const dict: Record<string, LText> = {
+  'app.title': { ru: 'SEMIPALATINSK — ECO RESTORATION PROJECT', en: 'SEMIPALATINSK — ECO RESTORATION PROJECT' },
+  'app.subtitle': { ru: 'Геопространственная система исследования и восстановления', en: 'Geospatial Research & Environmental Recovery System' },
+  'nav.map': { ru: 'КАРТА', en: 'MAP' },
+  'nav.research': { ru: 'ИССЛЕДОВАНИЯ', en: 'RESEARCH' },
+  'nav.restoration': { ru: 'ВОССТАНОВЛЕНИЕ', en: 'RESTORATION' },
+  'nav.about': { ru: 'О ПРОЕКТЕ', en: 'ABOUT' },
+  'nav.present': { ru: 'Презентация', en: 'Presentation' },
+  'present.exit': { ru: 'Выйти из презентации', en: 'Exit presentation' },
+  'left.title': { ru: 'ИССЛЕДУЕМЫЕ ЗОНЫ', en: 'RESEARCH AREAS' },
+  'left.goto': { ru: 'Перейти к территории', en: 'Go to territory' },
+  'left.findings': { ru: 'Задокументированных находок', en: 'Documented findings' },
+  'left.noFindings': { ru: 'Нужны зональные исследования', en: 'Zone-specific research required' },
+  'left.open': { ru: 'Зоны', en: 'Areas' },
+  'right.location': { ru: 'Положение', en: 'Location' },
+  'right.coordsNote': { ru: 'Приблизительные координаты, требуют проверки по источникам', en: 'Approximate coordinates, to be verified against sources' },
+  'right.history': { ru: 'Краткая история', en: 'Background' },
+  'right.directions': { ru: 'Направления исследования', en: 'Research directions' },
+  'right.directionsNote': { ru: 'Это направления, а не подтверждённые проблемы.', en: 'These are directions, not confirmed issues.' },
+  'right.issues': { ru: 'Подтверждённые проблемы', en: 'Confirmed issues' },
+  'right.issuesNone': { ru: 'Для этой территории нет находок, подтверждённых источниками.', en: 'No source-confirmed findings for this area.' },
+  'right.indicators': { ru: 'Экологические показатели', en: 'Ecological condition' },
+  'right.sources': { ru: 'Источники', en: 'Sources' },
+  'right.sourcesNote': { ru: 'Публикации и официальные источники, на которых основаны находки по этой территории.', en: 'Publications and official sources behind the findings for this area.' },
+  'right.analysis': { ru: 'ЭКОЛОГИЧЕСКИЙ АНАЛИЗ', en: 'ECOLOGICAL ANALYSIS' },
+  'right.zoneProblems': { ru: 'Для этой территории', en: 'This area' },
+  'right.generalProblems': { ru: 'Весь полигон / регион', en: 'Whole site / regional' },
+  'right.evidence': { ru: 'Доступные данные', en: 'Available evidence' },
+  'right.explore': { ru: 'EXPLORE IN 3D', en: 'EXPLORE IN 3D' },
+  'right.close': { ru: 'Закрыть', en: 'Close' },
+  'conf.verified': { ru: 'VERIFIED DATA', en: 'VERIFIED DATA' },
+  'conf.estimated': { ru: 'ESTIMATED DATA', en: 'ESTIMATED DATA' },
+  'conf.conceptual': { ru: 'CONCEPTUAL MODEL', en: 'CONCEPTUAL MODEL' },
+  'map.zoomIn': { ru: 'Приблизить', en: 'Zoom in' },
+  'map.zoomOut': { ru: 'Отдалить', en: 'Zoom out' },
+  'map.reset': { ru: 'Общий вид полигона', en: 'Reset view' },
+  'map.fullscreen': { ru: 'Полный экран', en: 'Fullscreen' },
+  'map.layers': { ru: 'Слои', en: 'Layers' },
+  'map.mode3d': { ru: 'Включить 3D рельеф', en: 'Enable 3D terrain' },
+  'map.mode2d': { ru: 'Вернуться в 2D', en: 'Back to 2D' },
+  'map.legend': { ru: 'Легенда', en: 'Legend' },
+  'map.cursor': { ru: 'Курсор', en: 'Cursor' },
+  'base.satellite': { ru: 'Спутник', en: 'Satellite' },
+  'base.terrain': { ru: 'Рельеф', en: 'Terrain' },
+  'base.streets': { ru: 'Улицы', en: 'Streets' },
+  'layer.boundary': { ru: 'Граница полигона (условная)', en: 'Test site boundary (conditional)' },
+  'layer.zones': { ru: 'Исследуемые зоны', en: 'Research areas' },
+  'layer.hillshade': { ru: 'Отмывка рельефа (DEM)', en: 'Hillshade (DEM)' },
+  'legend.boundaryConditional': { ru: 'Условная рамка обзора, не официальная граница', en: 'Conditional view frame, not an official boundary' },
+  'legend.boundaryFile': { ru: 'Граница из public/geojson/boundary.geojson', en: 'Boundary from public/geojson/boundary.geojson' },
+  'legend.zone': { ru: 'Исследуемая зона (приблизительная точка)', en: 'Research area (approximate point)' },
+  'error.tiles': { ru: 'Спутниковый провайдер недоступен.', en: 'Satellite provider is unavailable.' },
+  'error.switch': { ru: 'Переключить на Улицы', en: 'Switch to Streets' },
+  'hint.title': { ru: 'Как пользоваться', en: 'How to use' },
+  'hint.body': { ru: 'Выберите зону слева или на карте, откройте её карточку и нажмите EXPLORE IN 3D. Слои и режимы 2D/3D находятся справа.', en: 'Pick an area on the left or on the map, open its card and press EXPLORE IN 3D. Layers and 2D/3D are on the right.' },
+  'hint.ok': { ru: 'Понятно', en: 'Got it' },
+  'loading': { ru: 'Загрузка карты', en: 'Loading map' },
+};
+
+export const translate = (key: string, lang: 'ru' | 'en') => dict[key]?.[lang] ?? key;
+
+export function useT() {
+  const lang = useAppStore((s) => s.lang);
+  return (key: string) => translate(key, lang);
+}

@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; margin: 0; background: #0b0f14; color: #d7dee7; font-family: Inter, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+
+@layer components {
+  .panel { @apply bg-ink-900/90 backdrop-blur border border-line rounded-md; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded border border-line bg-ink-800 px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:bg-ink-700; }
+  .btn-primary { @apply border-accent/60 bg-accent/15 text-accent hover:bg-accent/25; }
+  .label { @apply text-[10px] font-semibold uppercase tracking-widest text-muted; }
+}
+
+.zone-marker { display: flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; cursor: pointer; font: 500 12px/1 Inter, system-ui, sans-serif; color: #fff; }
+.zone-dot { width: 14px; height: 14px; border-radius: 9999px; background: #d9a441; border: 2px solid #0b0f14; box-shadow: 0 0 0 2px rgba(217,164,65,.45); transition: all .2s; }
+.zone-label { background: rgba(11,15,20,.85); border: 1px solid #263140; padding: 3px 7px; border-radius: 4px; white-space: nowrap; }
+.zone-marker.is-active .zone-dot { background: #5b8db8; box-shadow: 0 0 0 3px rgba(91,141,184,.5); }
+.zone-marker.is-active .zone-label { border-color: #5b8db8; }
+
+.maplibregl-ctrl-attrib { background: rgba(11,15,20,.7) !important; color: #8a97a8 !important; }
+.maplibregl-ctrl-attrib a { color: #8a97a8 !important; }
+.maplibregl-ctrl-scale { background: rgba(11,15,20,.7) !important; color: #d7dee7 !important; border-color: #8a97a8 !important; }
